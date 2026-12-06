@@ -3,7 +3,7 @@ import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 
 export default function Navbar() {
-  const { totalItems } = useCart()
+  const { totalItems, clearCart } = useCart()
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const linkClass = ({ isActive }) =>
@@ -26,7 +26,7 @@ export default function Navbar() {
             <>
               <span className="hidden font-medium text-blue-100 sm:inline">Hi, {user.name}</span>
               <button
-                onClick={() => { logout(); navigate('/login') }}
+                onClick={() => { clearCart(); logout(); navigate('/login') }}
                 className="font-medium text-blue-100 transition hover:text-white"
               >
                 Logout
